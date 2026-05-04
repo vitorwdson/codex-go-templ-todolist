@@ -1,0 +1,73 @@
+package templates
+
+templ AppPage(title string, includeHTMX bool) {
+    <!doctype html>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>{ title }</title>
+            <link rel="stylesheet" href="/static/app.css"/>
+            <link rel="stylesheet" href="/static/vendor/notyf/notyf.min.css"/>
+            if includeHTMX {
+                <script src="/static/vendor/htmx/htmx.min.js"></script>
+            }
+            <script src="/static/vendor/notyf/notyf.min.js"></script>
+            <script src="/static/app.js"></script>
+        </head>
+        <body>
+            { children... }
+        </body>
+    </html>
+}
+
+templ MainLayout() {
+    <main class="mx-auto my-8 grid w-[min(900px,92vw)] gap-4">
+        { children... }
+    </main>
+}
+
+templ AuthCard() {
+    <section class="mx-auto w-full max-w-[460px] rounded-2xl border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-[var(--color-surface)] p-5 shadow-[0_8px_18px_rgb(14_28_54_/_10%)]">
+        { children... }
+    </section>
+}
+
+templ SurfaceCard(extraClass string) {
+    <section class={ "rounded-2xl border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-[var(--color-surface)] p-5 shadow-[0_8px_18px_rgb(14_28_54_/_10%)] " + extraClass }>
+        { children... }
+    </section>
+}
+
+templ FormField(label string) {
+    <label class="grid gap-1.5 font-semibold text-[var(--color-ink)]">
+        { label }
+        { children... }
+    </label>
+}
+
+templ ErrorBanner(message string) {
+    if message != "" {
+        <p class="rounded-lg border border-[#eab7a5] bg-[color-mix(in_srgb,var(--color-surface)_65%,white)] px-3 py-2 text-[#7c2323]">{ message }</p>
+    }
+}
+
+templ PrimaryButton(text string, fullWidth bool) {
+    if fullWidth {
+        <button class="w-full rounded-lg bg-[var(--color-accent)] px-4 py-2 font-semibold text-[var(--color-ink)] transition hover:bg-[color-mix(in_srgb,var(--color-accent)_78%,var(--color-ink))] hover:text-white" type="submit">{ text }</button>
+    } else {
+        <button class="rounded-lg bg-[var(--color-accent)] px-4 py-2 font-semibold text-[var(--color-ink)] transition hover:bg-[color-mix(in_srgb,var(--color-accent)_78%,var(--color-ink))] hover:text-white" type="submit">{ text }</button>
+    }
+}
+
+templ SoftButton(text string) {
+    <button class="rounded-lg bg-[var(--color-highlight)] px-4 py-2 font-semibold text-[var(--color-ink)] transition hover:bg-[color-mix(in_srgb,var(--color-highlight)_72%,var(--color-ink))] hover:text-white" type="submit">{ text }</button>
+}
+
+templ DangerButton(text string) {
+    <button class="rounded-lg bg-[color-mix(in_srgb,#dc6464_75%,white)] px-4 py-2 font-semibold text-[var(--color-ink)] transition hover:bg-[color-mix(in_srgb,#dc6464_60%,var(--color-ink))] hover:text-white" type="submit">{ text }</button>
+}
+
+templ LoadingIndicator(text string) {
+    <span class="htmx-indicator text-sm text-[color-mix(in_srgb,var(--color-ink)_58%,white)]" aria-hidden="true">{ text }</span>
+}

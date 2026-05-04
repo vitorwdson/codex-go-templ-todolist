@@ -1,0 +1,31 @@
+package templates
+
+templ LoginPage(data LoginPageData) {
+    @AppPage("Login · Todo List", false) {
+        @MainLayout() {
+            @AuthCard() {
+                <h1 class="mt-0 text-3xl font-semibold tracking-tight text-[var(--color-ink)]">Welcome back</h1>
+                <p class="mt-0 text-[color-mix(in_srgb,var(--color-ink)_58%,white)]">Sign in to manage your tasks.</p>
+                @ErrorBanner(data.Error)
+                <form method="post" action="/login" class="grid gap-3">
+                    @FormField("Email") {
+                        <input class="rounded-lg border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-white px-3 py-2" type="email" name="email" value={ data.Email } required/>
+                    }
+                    @FormField("Password") {
+                        <input class="rounded-lg border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-white px-3 py-2" type="password" name="password" required/>
+                    }
+                    <label class="flex items-center gap-2 text-[0.97rem] font-medium text-[var(--color-ink)]">
+                        if data.RememberMe {
+                            <input type="checkbox" name="remember_me" value="1" checked/>
+                        } else {
+                            <input type="checkbox" name="remember_me" value="1"/>
+                        }
+                        Remember me for 30 days
+                    </label>
+                    @PrimaryButton("Sign in", false)
+                </form>
+                <p class="mb-0 text-[color-mix(in_srgb,var(--color-ink)_58%,white)]">No account yet? <a class="font-semibold text-[var(--color-ink)] underline decoration-[var(--color-accent)] underline-offset-4" href="/register">Create one</a>.</p>
+            }
+        }
+    }
+}

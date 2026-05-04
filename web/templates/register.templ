@@ -1,0 +1,23 @@
+package templates
+
+templ RegisterPage(data RegisterPageData) {
+    @AppPage("Register · Todo List", false) {
+        @MainLayout() {
+            @AuthCard() {
+                <h1 class="mt-0 text-3xl font-semibold tracking-tight text-[var(--color-ink)]">Create account</h1>
+                <p class="mt-0 text-[color-mix(in_srgb,var(--color-ink)_58%,white)]">Start organizing your tasks.</p>
+                @ErrorBanner(data.Error)
+                <form method="post" action="/register" class="grid gap-3">
+                    @FormField("Email") {
+                        <input class="rounded-lg border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-white px-3 py-2" type="email" name="email" value={ data.Email } required/>
+                    }
+                    @FormField("Password") {
+                        <input class="rounded-lg border border-[color-mix(in_srgb,var(--color-ink)_18%,white)] bg-white px-3 py-2" type="password" name="password" minlength="8" required/>
+                    }
+                    @PrimaryButton("Create account", false)
+                </form>
+                <p class="mb-0 text-[color-mix(in_srgb,var(--color-ink)_58%,white)]">Already registered? <a class="font-semibold text-[var(--color-ink)] underline decoration-[var(--color-accent)] underline-offset-4" href="/login">Sign in</a>.</p>
+            }
+        }
+    }
+}

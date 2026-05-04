@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #f9fbf2;
+  --color-surface: #ffede1;
+  --color-highlight: #d7f9ff;
+  --color-accent: #afcbff;
+  --color-ink: #0e1c36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-highlight) 80%, white) 0%, transparent 44%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-base) 85%, white) 0%, var(--color-base) 100%);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.htmx-indicator {
+  display: none;
+  opacity: 0;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  display: inline;
+  animation: delayed-indicator-show 0s linear 150ms forwards;
+}
+
+.sortable-fallback-invisible {
+  opacity: 0 !important;
+}
+
+@keyframes delayed-indicator-show {
+  to {
+    opacity: 1;
+  }
+}

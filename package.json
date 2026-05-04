@@ -1,0 +1,12 @@
+{
+	"name": "codex-go-templ-todolist",
+	"private": true,
+	"scripts": {
+		"tw:build": "tailwindcss -i ./web/styles/app.css -o ./web/static/app.css --minify",
+		"tw:watch": "tailwindcss -i ./web/styles/app.css -o ./web/static/app.css --watch"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "^4.2.4",
+		"tailwindcss": "^4.2.4"
+	}
+}
