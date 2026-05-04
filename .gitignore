@@ -1,0 +1,7 @@
+.env
+app.db
+app.db-shm
+app.db-wal
+bin/
+tmp/
+node_modules/
